@@ -1,0 +1,14 @@
+[Unit]
+Description=Automatic CAN logging
+Requires=can-interface.service
+After=can-interface.service
+
+[Service]
+Type=simple
+Environment=CAN_LOG_DIR=/var/log/can
+ExecStart=/usr/local/sbin/can-autolog.sh
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,40 @@
+FormatVersion=6.0 // Do not edit this line!
+Title="Untitled"
+
+{ENUMS}
+Enum=A2Z_STR_Sas_Init_Enum(0="Init Disable", 1="Init Enable")
+Enum=A2Z_STR_Autonomous_mode_Enum(0="Manual Mode", 1="Steer Angle Control Mode (Auto)",
+  2="Car Speed Contorl Mode (Maunual)")
+Enum=TRZ_STR_Autonomous_Mode_Enum(0="Manual", 1="Auto driving")
+Enum=TRZ_STR_Takeover_Enum(0="No override", 1="Override")
+Enum=TRZ_STR_MDPS_Status_Enum(3="Manual", 5="Auto", 7="TakeOver")
+
+{SENDRECEIVE}
+
+[STR_CMD]
+ID=103h
+Len=8
+Var=A2Z_STR_Angle_Cmd signed 0,16 /u:Deg /f:0.1 /min:-540 /max:540 // steer angle target command
+Var=A2Z_CAR_Speed_Cmd unsigned 16,8 /u:Km/h // car speed command
+Var=A2Z_STR_Sas_Init unsigned 40,1 /e:A2Z_STR_Sas_Init_Enum
+Var=A2Z_STR_Autonomous_mode_Cmd unsigned 48,2 /max:2 /e:A2Z_STR_Autonomous_mode_Enum
+Var=A2Z_STR_AliveCount unsigned 56,4
+
+[STR_INFO_1]
+ID=203h
+Len=8
+CycleTime=20
+Var=TRZ_STR_Torque_Info unsigned 8,12 /u:Nm /f:0.01 /o:-20.47 // steer torque information
+Var=TRZ_STR_Angle_Info signed 24,16 /u:Deg /f:0.1 /min:-540 /max:540 // steer angle information
+Var=TRZ_ACC_Pedal_Position_Info unsigned 40,8 /u:% /f:0.392 // Accelerator pedal value information
+Var=TRZ_WHL_Speed_Info unsigned 48,16 /u:Km/h /f:0.01 /max:255 // Wheel speed value information
+
+[STR_INFO_2]
+ID=2A3h
+Len=7
+CycleTime=20
+Var=TRZ_STR_Autonomous_Mode_Info unsigned 0,8 /max:1 /e:TRZ_STR_Autonomous_Mode_Enum
+Var=TRZ_STR_Takeover_Info unsigned 8,8 /max:1 /e:TRZ_STR_Takeover_Enum
+Var=TRZ_STR_MDPS_Status_Info unsigned 16,4 /e:TRZ_STR_MDPS_Status_Enum
+Var=TRZ_STR_Velocity_Info unsigned 24,16 /u:Deg/s /f:4
+Var=TRZ_STR_Alivecount unsigned 48,4

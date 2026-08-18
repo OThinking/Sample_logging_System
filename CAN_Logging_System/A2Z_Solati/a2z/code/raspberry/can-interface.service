@@ -1,0 +1,12 @@
+[Unit]
+Description=Configure CAN interface can0
+After=network.target
+
+[Service]
+Type=oneshot
+Environment=CAN_BITRATE=500000
+ExecStart=/usr/local/sbin/can-setup.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

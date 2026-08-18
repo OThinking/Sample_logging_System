@@ -1,0 +1,19 @@
+# Python environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+
+# Runtime settings and generated logs
+settings.json
+**/logs/
+**/log_data/
+
+# PyInstaller output
+**/build/
+**/dist/
+
+# Editor / OS files
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

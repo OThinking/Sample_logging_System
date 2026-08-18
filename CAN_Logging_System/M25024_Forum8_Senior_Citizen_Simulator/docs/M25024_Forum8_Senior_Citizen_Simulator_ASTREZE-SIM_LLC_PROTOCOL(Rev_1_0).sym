@@ -1,0 +1,101 @@
+﻿FormatVersion=6.0 // Do not edit this line!
+Title="Untitled"
+
+{ENUMS}
+Enum=DrSIM_mode(0="Manual", 1="Position(Auto)")
+Enum=ForceFeedback(0="Treeze ForceFeedback", 1="User ForceFeedback")
+Enum=ON_OFF(0="OFF", 1="ON")
+Enum=SFT_status(0="P", 1="R", 2="N", 3="D")
+Enum=Error_status(0="Not Normal(Error)", 1="Normal")
+Enum=Lamp_status(0="off", 1="Auto", 2="Tail", 3="Head")
+Enum=High_beam_status(0="off", 1="High beam pull", 2="High beam push")
+Enum=Turn_Sig_status(0="off", 1="half", 2="full")
+Enum=Wiper_status(0="off", 1="MIST", 2="INT", 3="LOW", 4="HIGH")
+Enum=Wiper_sens_status(1="VOL1", 2="VOL2", 3="VOL3", 4="VOL4", 5="VOL5")
+
+{SENDRECEIVE}
+
+[HLC_STR_CMD]
+ID=300h
+Len=8
+CycleTime=10
+Var=HLC_Simulator_Mode unsigned 0,8 /max:1 /e:DrSIM_mode
+Var=HLC_STR_ForceFeedback_CMD unsigned 8,8 /max:1 /e:ForceFeedback
+Var=HLC_STR_CenterCal_CMD unsigned 16,8 /max:1
+Var=HLC_STR_Target_Angle_CMD signed 24,16 /u:Deg /f:0.1 /min:-540 /max:540
+Var=HLC_Takeover_Reset_CMD unsigned 56,8 /max:1
+Var=HLC_Takeover_Threshold_CMD unsigned 40,16 /max:500
+
+[HLC_STR_PARAM]
+ID=310h
+Len=3
+CycleTime=10
+Var=HLC_STR_Param_Gain unsigned 0,8 /max:200
+Var=HLC_STR_Param_Damper unsigned 8,8 /max:200
+Var=HLC_STR_Param_Spring unsigned 16,8 /max:200
+
+[HLC_SPD_CMD]
+ID=320h
+Len=2
+CycleTime=10
+Var=HLC_Vehicle_Speed unsigned 0,16 /u:Km/h /f:0.1 /max:260
+
+[LLC_STR_STAT]
+ID=600h
+Len=7
+CycleTime=10
+Var=LLC_STR_MODE_STAT unsigned 0,8 /max:1 /e:DrSIM_mode
+Var=LLC_STR_ForceFeedback_STAT unsigned 8,8 /max:1 /e:ForceFeedback
+Var=LLC_STR_CenterCal_STAT unsigned 16,8 /max:1
+Var=LLC_STR_Angle_STAT signed 24,16 /u:Deg /f:0.1 /min:-900 /max:900
+Var=LLC_STR_Torque_STAT signed 40,16 /u:% /f:0.1
+
+[LLC_Pedal_STAT]
+ID=610h
+Len=2
+CycleTime=10
+Var=LLC_Accel_Pedal_STAT unsigned 0,8 /u:% /max:100
+Var=LLC_Brake_Pedal_STAT unsigned 8,8 /u:% /max:100
+
+[LLC_SFT_STAT]
+ID=620h
+Len=2
+CycleTime=10
+Var=LLC_Gear_Shift_STAT unsigned 0,8 /max:3 /e:SFT_status
+Var=LLC_Parking_Brake_STAT unsigned 8,8 /max:1 /e:ON_OFF
+
+[LLC_BCM_STAT]
+ID=630h
+Len=7
+CycleTime=10
+Var=LLC_Lamp_STAT unsigned 0,4 /max:3 /e:Lamp_status
+Var=LLC_SeatBelt_STAT unsigned 24,8 /max:1 /e:ON_OFF
+Var=LLC_Start_STAT unsigned 40,8 /max:1 /e:ON_OFF
+Var=LLC_Hazard_STAT unsigned 16,8 /max:1 /e:ON_OFF
+Var=LLC_High_Beam_STAT unsigned 4,4 /max:2 /e:High_beam_status
+Var=LLC_Right_Turn_Sig_STAT unsigned 8,4 /max:2 /e:Turn_Sig_status
+Var=LLC_Left_Turn_Sig_STAT unsigned 12,4 /max:2 /e:Turn_Sig_status
+Var=LLC_Wiper_STAT unsigned 32,8 /max:4 /e:Wiper_status
+Var=LLC_Wiper_Sens_STAT unsigned 48,8 /max:4 /e:Wiper_sens_status
+
+[LLC_COMM_STAT]
+ID=700h
+Len=5
+CycleTime=10
+Var=LLC_COMM_HLC_STAT unsigned 0,8 /max:1 /e:Error_status
+Var=LLC_COMM_STR_STAT unsigned 8,8 /max:1 /e:Error_status
+Var=LLC_COMM_PEDAL_STAT unsigned 16,8 /max:1 /e:Error_status
+Var=LLC_COMM_SWITCH_STAT unsigned 24,8 /max:1 /e:Error_status
+Var=LLC_COMM_VMU_STAT unsigned 32,8 /max:1 /e:Error_status
+
+[HLC_COMM_STAT]
+ID=400h
+Len=1
+CycleTime=10
+Var=HLC_COMM_STAT unsigned 0,8
+
+[LLC_STR_BTN_STAT]
+ID=640h
+Len=2
+CycleTime=10
+Var=LLC_STR_BTN_STAT unsigned 0,16

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A2Z CAN Monitor</title><link rel="stylesheet" href="/static/style.css"></head>
+<body><div id="projectGate" class="gate"><div class="gate-box"><h1>CAN Logging System</h1><p>모니터링할 프로젝트를 선택하세요.</p><div id="projectCards" class="project-cards"></div></div></div>
+<header><div><h1>CAN Monitor</h1><p><span id="projectName">프로젝트 미선택</span> · 실시간 모니터링 및 구간 로깅</p></div><button id="changeProject" class="secondary">프로젝트 변경</button><span id="status" class="badge off">연결 안 됨</span></header>
+<main>
+  <section class="panel connection"><h2>Raspberry Pi 연결</h2><div class="form">
+    <label>호스트<input id="host" value="100.77.197.55"></label><label>포트<input id="port" value="22"></label>
+    <label>사용자<input id="username" value="pi"></label><label>비밀번호<input id="password" type="password" autocomplete="current-password"></label>
+    <label>개인키 경로<input id="key" placeholder="선택 사항"></label><label>CAN<input id="interface" value="can0"></label>
+    <button id="connect">연결</button><button id="disconnect" class="secondary" disabled>해제</button>
+  </div><div id="error" class="error"></div></section>
+  <section class="toolbar logbar"><div><button id="chooseFolder" class="secondary">저장 폴더 선택</button><span id="folder">문서\CAN_Logging_System</span></div><div><button id="logStart" class="record" disabled>● 로깅 시작</button><button id="logStop" disabled>■ 로깅 종료</button></div><span id="logInfo">로깅 대기 · CSV, 필터 Excel, PEAK TRC 동시 저장</span></section>
+  <section class="panel"><div class="section-title"><div><h2>실시간 그래프</h2><p>아래 신호 행을 클릭하면 그래프에 추가됩니다. 최대 6개, 최근 60초 표시.</p></div><button id="clearGraph" class="secondary">그래프 비우기</button></div>
+    <div id="legend" class="legend"></div><canvas id="chart"></canvas></section>
+  <section class="panel"><h2>CAN 데이터 · 시작 bit 순서</h2><div id="messages"></div></section>
+</main><script src="/static/app.js"></script></body></html>
